@@ -3,7 +3,7 @@
   <div class="pt-safe">
     <header
       class="pt-safe fixed inset-x-0 top-0 z-30 border-b-[0.5px] transition-colors duration-200"
-      :class="collapsed ? 'border-line bg-bar backdrop-blur-xl' : 'border-transparent'"
+      :class="collapsed && back ? 'border-line bg-bar backdrop-blur-xl' : 'border-transparent'"
     >
       <div class="relative mx-auto flex h-11 max-w-[600px] items-center px-2">
         <router-link v-if="back" :to="back" class="flex items-center text-[17px] text-accent active:opacity-50">
@@ -11,7 +11,7 @@
         </router-link>
         <div
           class="pointer-events-none absolute inset-x-24 truncate text-center text-[17px] font-semibold transition-opacity duration-200"
-          :class="collapsed ? 'opacity-100' : 'opacity-0'"
+          :class="collapsed && back ? 'opacity-100' : 'opacity-0'"
           aria-hidden="true"
         >{{ title }}</div>
       </div>
