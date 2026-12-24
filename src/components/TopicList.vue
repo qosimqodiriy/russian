@@ -4,10 +4,6 @@
 
     <section v-for="group in groups" :key="group.number" class="mb-6">
       <h2 class="list-title">{{ group.number }}-guruh</h2>
-      <p v-if="group.number === nextLocked" class="px-4 pb-2 text-[13px] leading-snug text-muted">
-        Ochish uchun {{ group.number - 1 }}-guruhdagi barcha mavzularni kamida 1 marta test qiling
-        ({{ groups[group.number - 2].done }}/{{ groups[group.number - 2].topics.length }})
-      </p>
 
       <div class="list-card">
         <component

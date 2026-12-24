@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+* {
+  transition: 0.37s !important;
+}
+
+
+
 :root {
   --bg: #F2F2F7;
   --card: #FFFFFF;

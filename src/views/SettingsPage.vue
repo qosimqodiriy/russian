@@ -25,17 +25,6 @@
     </section>
 
     <section class="mb-6">
-      <h2 class="list-title">Gemini</h2>
-      <div class="list-card">
-        <button class="list-row active:bg-fill" @click="openKey">
-          <span class="flex-1 text-[17px]">API kaliti</span>
-          <span class="text-[15px] text-muted">{{ store.apiKey ? '••••••••' : 'Kiritilmagan' }}</span>
-          <AppIcon name="forward" class="size-4 shrink-0 text-muted" />
-        </button>
-      </div>
-    </section>
-
-    <section class="mb-6">
       <h2 class="list-title">Zaxira nusxa</h2>
       <div class="list-card">
         <button class="list-row active:bg-fill" @click="store.exportData()">
@@ -74,30 +63,6 @@
         </button>
       </div>
     </BottomDrawer>
-
-    <!-- API kaliti -->
-    <BottomDrawer :open="drawer === 'key'" title="API kaliti" @close="drawer = null">
-      <form class="flex flex-col gap-3" @submit.prevent="saveKey">
-        <input
-          v-model="keyDraft"
-          type="password"
-          class="w-full select-none rounded-2xl bg-card px-4 py-3.5 text-[17px] outline-none placeholder:text-muted focus:ring-2 focus:ring-accent"
-          placeholder="Gemini API kaliti"
-          aria-label="Gemini API kaliti"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-          @copy.prevent
-          @cut.prevent
-          @dragstart.prevent
-          @contextmenu.prevent
-          @paste.prevent="onPaste"
-        />
-        <p class="px-4 text-[13px] leading-snug text-muted">Kalit faqat shu qurilmada saqlanadi va zaxira faylga yozilmaydi.</p>
-        <button type="submit" class="btn btn-primary" :disabled="!keyDraft.trim()">Saqlash</button>
-        <button v-if="store.apiKey" type="button" class="btn text-danger" @click="clearKey">Kalitni o'chirish</button>
-      </form>
-    </BottomDrawer>
   </div>
 </template>
 
@@ -109,9 +74,9 @@ import { store } from '../store.js'
 import { allItems, learnedItems, topicsOf } from '../utils/quiz.js'
 
 const LANG_OPTIONS = [
+  { value: 'mixed', label: 'Aralash' },
   { value: 'ru_to_uz', label: "Ruscha → O'zbekcha" },
   { value: 'uz_to_ru', label: "O'zbekcha → Ruscha" },
-  { value: 'mixed', label: 'Aralash' },
 ]
 
 export default {
@@ -154,11 +119,6 @@ export default {
     },
     saveKey() {
       store.setApiKey(this.keyDraft)
-      this.drawer = null
-    },
-    clearKey() {
-      if (!confirm("API kaliti o'chirilsinmi?")) return
-      store.setApiKey('')
       this.drawer = null
     },
     importData(e) {

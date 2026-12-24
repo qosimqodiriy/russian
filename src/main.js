@@ -1,7 +1,7 @@
+import './styles/main.css'
+import App from './App.vue'
 import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
-import App from './App.vue'
-import './styles/main.css'
 
 import WordsPage from './views/WordsPage.vue'
 import SentencesPage from './views/SentencesPage.vue'
