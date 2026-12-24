@@ -1,5 +1,6 @@
 <template>
-  <router-view v-slot="{ Component }">
+  <router-view>
+  <!-- <router-view v-slot="{ Component }"> -->
     <transition name="fade" mode="out-in" @enter="restoreScroll">
       <component :is="Component" />
     </transition>
