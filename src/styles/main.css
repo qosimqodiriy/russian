@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F2F2F7;
+  --card: #FFFFFF;
+  --fill: #E5E5EA;
+  --label: #000000;
+  --muted: #8E8E93;
+  --accent: #007AFF;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --success: #34C759;
+  --success-soft: rgba(52, 199, 89, 0.14);
+  --danger: #FF3B30;
+  --danger-soft: rgba(255, 59, 48, 0.12);
+  --warning: #FF9500;
+  --warning-soft: rgba(255, 149, 0, 0.14);
+  --line: rgba(60, 60, 67, 0.18);
+  --bar: rgba(249, 249, 249, 0.85);
+  --tabbar: calc(env(safe-area-inset-bottom, 0px) + 50px);
+}
+
+[data-theme="dark"] {
+  --bg: #000000;
+  --card: #1C1C1E;
+  --fill: #2C2C2E;
+  --label: #FFFFFF;
+  --muted: #98989F;
+  --accent: #0A84FF;
+  --accent-soft: rgba(10, 132, 255, 0.2);
+  --success: #30D158;
+  --success-soft: rgba(48, 209, 88, 0.2);
+  --danger: #FF453A;
+  --danger-soft: rgba(255, 69, 58, 0.2);
+  --warning: #FF9F0A;
+  --warning-soft: rgba(255, 159, 10, 0.2);
+  --line: rgba(84, 84, 88, 0.65);
+  --bar: rgba(22, 22, 24, 0.85);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fill: var(--fill);
+  --color-label: var(--label);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-line: var(--line);
+  --color-bar: var(--bar);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply min-h-dvh overflow-x-hidden bg-bg font-sans text-label antialiased;
+  }
+  button, a, [role="button"] {
+    @apply cursor-pointer select-none;
+  }
+  button:disabled {
+    cursor: default;
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-[600px] px-4;
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+@utility list-card {
+  @apply overflow-hidden rounded-2xl bg-card divide-y-[0.5px] divide-line;
+}
+
+@utility list-row {
+  @apply flex w-full items-center gap-3 px-4 py-3 text-left;
+}
+
+@utility list-title {
+  @apply px-4 pb-1.5 text-[13px] uppercase text-muted;
+}
+
+@utility btn {
+  @apply flex w-full items-center justify-center rounded-2xl px-4 py-3.5 text-[17px] font-semibold transition active:scale-[0.98] active:opacity-80;
+}
+
+@utility btn-primary {
+  @apply bg-accent text-white disabled:bg-fill disabled:text-muted;
+}
+
+@utility btn-secondary {
+  @apply bg-accent-soft text-accent;
+}
+
+.fade-enter-active, .fade-leave-active { transition: opacity 0.12s ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+.drawer-enter-active, .drawer-leave-active { transition: opacity 0.25s ease; }
+.drawer-enter-active .drawer-panel, .drawer-leave-active .drawer-panel { transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
+.drawer-enter-from, .drawer-leave-to { opacity: 0; }
+.drawer-enter-from .drawer-panel, .drawer-leave-to .drawer-panel { transform: translateY(100%); }
